@@ -1,0 +1,262 @@
+<!--python manage.py runserver-->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Forecast</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+<meta name="theme-color" content="#2563eb">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <header class="text-center py-5">
+
+        <h1 class="app-title">
+            🌤 Weather Forecast
+        </h1>
+
+        <p class="tagline">
+            Check today's weather anywhere in the world
+        </p>
+
+    </header>
+
+
+
+    <!-- Search -->
+
+    <section class="search-section">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-5 col-md-8">
+
+                    <input
+                        type="text"
+                        name="city"
+                        class="form-control city-input"
+                        placeholder="Enter City Name..."
+                        required>
+
+                </div>
+
+            </div>
+
+            <div class="text-center mt-3">
+
+                <button
+                    type="submit"
+                    class="btn search-btn">
+
+                    Search Weather
+
+                </button>
+
+                <br>
+
+               </div>
+
+<div class="text-center mt-3">
+
+    <button
+        type="button"
+        class="btn location-btn"
+        onclick="getLocation()">
+        📍 Use My Location
+    </button>
+
+</div>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+
+    {% if weather %}
+
+    <!-- Current Weather -->
+
+    <section class="current-weather mt-5">
+
+        <div class="text-center">
+
+            <img
+                src="https://openweathermap.org/img/wn/{{ weather.icon }}@4x.png"
+                alt="Weather">
+
+            <h2 class="city-name">
+
+                {{ weather.city }}
+
+            </h2>
+
+            <h1 class="temperature">
+
+                {{ weather.temp }}°C
+
+            </h1>
+
+            <p class="description">
+
+                {{ weather.description }}
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Weather Details -->
+
+    <section class="weather-details mt-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-3 col-6">
+
+                <div class="detail-item">
+
+                    <h5>💧 Humidity</h5>
+
+                    <h3>{{ weather.humidity }}%</h3>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 col-6">
+
+                <div class="detail-item">
+
+                    <h5>🌬 Wind</h5>
+
+                    <h3>{{ weather.wind }} m/s</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Forecast -->
+
+    <section class="forecast-section mt-5">
+
+        <h2 class="text-center mb-4">
+
+            5-Day Forecast
+
+        </h2>
+
+        <div class="forecast-wrapper">
+
+            {% for day in forecast %}
+
+            <div class="forecast-item">
+
+                <p class="forecast-date">
+
+                    {{ day.date }}
+
+                </p>
+
+                <img
+                    src="https://openweathermap.org/img/wn/{{ day.icon }}@2x.png"
+                    alt="Forecast">
+
+                <h4>
+
+                    {{ day.temp }}°C
+
+                </h4>
+
+                <small>
+
+                    {{ day.description }}
+
+                </small>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+
+</div><div class="text-center mt-5">
+
+    <button id="installBtn" class="btn btn-success" style="display:none;">
+
+        📲 Install Weather App
+
+    </button>
+
+</div>
+
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+<script>
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("/static/js/sw.js")
+
+            .then(() => {
+
+                console.log("Service Worker Registered");
+
+            })
+
+            .catch(err => {
+
+                console.log(err);
+
+            });
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,479 @@
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Inter","Segoe UI",Arial,sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+    background:#f4f7fb;
+    color:#1f2937;
+    padding-bottom:40px;
+
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.app-title{
+
+    font-size:42px;
+    font-weight:700;
+    letter-spacing:-1px;
+    color:#111827;
+
+}
+
+
+.tagline{
+
+    color:#6b7280;
+    font-size:17px;
+    margin-top:10px;
+
+}
+
+
+
+/* =========================
+   SEARCH SECTION
+========================= */
+
+
+.search-section{
+
+    margin-top:20px;
+    text-align:center;
+
+}
+
+
+.city-input{
+
+    height:55px;
+    border-radius:14px;
+    border:1px solid #d1d5db;
+    font-size:17px;
+    padding-left:20px;
+    background:white;
+
+}
+
+
+.city-input:focus{
+
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+
+
+.search-btn{
+
+    background:#111827;
+    color:white;
+    padding:13px 35px;
+    border-radius:30px;
+    font-size:16px;
+    border:none;
+    transition:.3s;
+
+}
+
+
+.search-btn:hover{
+
+    background:#2563eb;
+    transform:translateY(-2px);
+
+}
+
+
+
+/* =========================
+   CURRENT WEATHER
+========================= */
+
+
+.current-weather{
+
+    margin-top:50px;
+
+}
+
+
+.current-weather img{
+
+    width:140px;
+
+}
+
+
+
+.city-name{
+
+    font-size:34px;
+    font-weight:600;
+    margin-top:10px;
+
+}
+
+
+
+.temperature{
+
+    font-size:80px;
+    font-weight:700;
+    color:#111827;
+    line-height:1;
+
+}
+
+
+
+.description{
+
+    text-transform:capitalize;
+    color:#6b7280;
+    font-size:20px;
+    margin-top:10px;
+
+}
+
+
+
+/* =========================
+   WEATHER DETAILS
+========================= */
+
+
+.weather-details{
+
+    margin-top:40px;
+
+}
+
+
+
+.detail-item{
+
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    border:1px solid #e5e7eb;
+    transition:.3s;
+
+}
+
+
+.detail-item:hover{
+
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+
+
+.detail-item h5{
+
+    color:#6b7280;
+    font-size:16px;
+
+}
+
+
+.detail-item h3{
+
+    margin-top:10px;
+    font-size:28px;
+    color:#111827;
+
+}
+
+
+
+/* =========================
+   FORECAST SECTION
+========================= */
+
+
+.forecast-section{
+
+    margin-top:60px;
+
+}
+
+
+
+.forecast-section h2{
+
+    font-size:30px;
+    font-weight:700;
+
+}
+
+
+
+.forecast-wrapper{
+
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+
+}
+
+
+
+.forecast-item{
+
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    border:1px solid #e5e7eb;
+    transition:.3s;
+
+}
+
+
+.forecast-item:hover{
+
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+
+}
+
+
+
+.forecast-item img{
+
+    width:70px;
+
+}
+
+
+
+.forecast-date{
+
+    font-weight:600;
+    color:#374151;
+
+}
+
+
+
+.forecast-item h4{
+
+    font-size:24px;
+    margin:10px 0;
+
+}
+
+
+
+.forecast-item small{
+
+    color:#6b7280;
+    text-transform:capitalize;
+
+}
+
+
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+
+@media(max-width:992px){
+
+
+.forecast-wrapper{
+
+    grid-template-columns:repeat(3,1fr);
+
+}
+
+
+.app-title{
+
+    font-size:36px;
+
+}
+
+
+.temperature{
+
+    font-size:65px;
+
+}
+
+
+}
+
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+
+@media(max-width:576px){
+
+
+body{
+
+    padding:15px;
+
+}
+
+
+.app-title{
+
+    font-size:30px;
+
+}
+
+
+.tagline{
+
+    font-size:15px;
+
+}
+
+
+
+.city-input{
+
+    height:50px;
+
+}
+
+
+
+.temperature{
+
+    font-size:55px;
+
+}
+
+
+
+.city-name{
+
+    font-size:28px;
+
+}
+
+
+
+.forecast-wrapper{
+
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+
+}
+
+
+
+.forecast-item{
+
+    padding:15px;
+
+}
+
+
+
+.forecast-item img{
+
+    width:55px;
+
+}
+
+
+
+.detail-item{
+
+    margin-bottom:15px;
+
+}
+
+
+
+}
+
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+
+@media(max-width:380px){
+
+
+.forecast-wrapper{
+
+    grid-template-columns:1fr;
+
+}
+
+
+.temperature{
+
+    font-size:48px;
+
+}
+
+}
+
+
+
+.location-btn{
+    background:#0c0c23;
+    color:#fff;
+    padding:12px 28px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.location-btn:hover{
+    background:#0b5ed7;
+    color:#fff;
+}
+
+#installBtn{
+
+    margin-top:30px;
+
+    padding:12px 30px;
+
+    border-radius:50px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+#installBtn:hover{
+
+    transform:translateY(-2px);
+
+}
